@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARC — Reports</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --purple: #6b21a8;
+  --purple-btn: #7c3aed;
+  --purple-hover: #5b1a8a;
+  --purple-light: #f3f0ff;
+  --purple-chip: #ede9f8;
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-text: #374151;
+  --sidebar-muted: #6b7280;
+  --sidebar-active-bg: #6b21a8;
+  --sidebar-active-text: #ffffff;
+  --table-header-bg: #2d3748;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --bg: #f3f4f6;
+  --white: #ffffff;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #d97706;
+  --blue: #2563eb;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; font-size: 14px; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 230px; min-width: 230px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.logo-sparc {
+  display: flex; align-items: center; gap: 0;
+  line-height: 1;
+}
+.logo-sparc .logo-text-part {
+  font-size: 32px; font-weight: 900; letter-spacing: 2px;
+  color: #3d4470; font-family: 'Arial Black', 'Segoe UI', Arial, sans-serif;
+  line-height: 1;
+}
+.logo-sparc .logo-star-wrap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 32px; position: relative; margin: 0 1px;
+}
+.logo-sub {
+  font-size: 9px; color: #8b3fc8; font-style: italic;
+  letter-spacing: 0.1px; margin-top: 5px;
+  font-weight: 400;
+}
+
+.rcs-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.rcs-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #6b21a8;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rcs-label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 20px;
+  color: var(--sidebar-text);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.12s;
+  border-radius: 0;
+  user-select: none;
+}
+.nav-item:hover { background: #f9fafb; }
+.nav-item.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-text);
+  border-radius: 6px;
+  margin: 2px 10px;
+  padding: 10px 12px;
+  width: calc(100% - 20px);
+}
+.nav-item.active .nav-icon-img { filter: brightness(10); }
+.nav-icon-img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; opacity: 0.75; }
+.nav-item.active .nav-label { color: #fff; font-weight: 600; }
+
+/* ── MAIN ── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+
+/* TOP BAR */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 58px;
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-shrink: 0;
+}
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.service-account-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  text-align: center;
+}
+.sa-label { font-size: 10px; color: var(--muted); }
+.sa-value { font-size: 13px; font-weight: 700; color: var(--purple); }
+.sparc-4star {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, #6b21a8, #9333ea);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.user-email { font-size: 11px; color: var(--muted); }
+.chevron { color: var(--muted); font-size: 12px; cursor: pointer; }
+
+/* CONTENT AREA */
+.content { flex: 1; overflow-y: auto; padding: 20px 28px; }
+
+/* PAGE HEADER CARD */
+.page-header-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 24px;
+  margin-bottom: 16px;
+}
+.page-header-card h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+
+/* MAIN CARD */
+.main-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: visible;
+}
+
+/* TABS */
+.tabs {
+  display: flex; align-items: flex-end;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  gap: 0; overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 14px 18px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 0.12s;
+  flex-shrink: 0;
+}
+.tab:hover { color: var(--purple); }
+.tab.active { color: var(--purple); border-bottom-color: var(--purple); font-weight: 600; }
+.tab-new {
+  background: var(--purple);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 5px;
+  letter-spacing: 0.3px;
+}
+
+/* INFO ICON + TOOLTIP */
+.info-wrap { position: static; display: inline-flex; align-items: center; }
+.info-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px;
+  border: 1.5px solid #9ca3af;
+  border-radius: 50%;
+  font-size: 10px;
+  color: #9ca3af;
+  cursor: pointer;
+  font-style: italic;
+  font-family: Georgia, serif;
+  flex-shrink: 0;
+  transition: border-color 0.12s, color 0.12s;
+}
+.info-icon:hover { border-color: var(--purple); color: var(--purple); }
+.tooltip {
+  display: none;
+  position: fixed;
+  background: #2d3748;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  width: 240px;
+  text-align: center;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+}
+.tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%; left: 50%; transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-bottom-color: #2d3748;
+}
+.info-wrap:hover .tooltip { display: block; }
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--white);
+  min-width: 210px;
+}
+.search-wrap input {
+  border: none; outline: none; background: transparent;
+  font-size: 13px; color: var(--text); width: 100%;
+}
+.search-wrap input::placeholder { color: #9ca3af; }
+.spacer { flex: 1; }
+.refresh-btn {
+  width: 36px; height: 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--muted); font-size: 16px;
+  transition: all 0.15s;
+}
+.refresh-btn:hover { border-color: var(--purple); color: var(--purple); }
+.date-btn {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: var(--white);
+  font-size: 13px; color: var(--text); cursor: pointer;
+  white-space: nowrap;
+}
+.date-btn .x { color: #9ca3af; font-size: 14px; cursor: pointer; }
+.date-btn .x:hover { color: var(--red); }
+.create-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--purple);
+  color: #fff;
+  border: none; border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.15s;
+}
+.create-btn:hover { background: var(--purple-hover); }
+.export-btn {
+  display: flex; align-items: center; gap: 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: var(--white);
+  font-size: 13px; color: var(--muted); cursor: pointer;
+  white-space: nowrap; transition: all 0.15s;
+}
+.export-btn:hover { border-color: var(--purple); color: var(--purple); }
+.sel {
+  border: 1px solid #d1d5db; border-radius: 6px;
+  padding: 8px 10px; font-size: 13px;
+  color: var(--text); background: var(--white); outline: none;
+}
+.quick-wrap { display: flex; gap: 4px; }
+.qbtn {
+  padding: 7px 11px; border: 1px solid #d1d5db;
+  border-radius: 5px; background: var(--white);
+  font-size: 12px; color: var(--muted); cursor: pointer;
+  white-space: nowrap; transition: all 0.12s;
+}
+.qbtn:hover, .qbtn.on { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+/* TABLE */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: var(--table-header-bg); }
+thead th {
+  padding: 11px 16px; text-align: left;
+  font-size: 13px; font-weight: 600; color: #fff;
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid #f0f0f5; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #faf9ff; }
+tbody td { padding: 12px 16px; vertical-align: middle; font-size: 13px; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; background: #ede9f8; color: #6b21a8; font-size: 11.5px; border-radius: 4px; padding: 2px 8px; font-weight: 500; }
+.chip-more { display: inline-flex; align-items: center; background: var(--table-header-bg); color: #fff; font-size: 11.5px; border-radius: 4px; padding: 2px 8px; font-weight: 600; margin-left: 4px; cursor: pointer; }
+.chip-more:hover { background: var(--purple); }
+
+/* badges */
+.badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 3px 10px; font-size: 11.5px; font-weight: 600; }
+.badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.b-read    { background:#dbeafe; color:#1d4ed8; }
+.b-dlvd    { background:#dcfce7; color:#15803d; }
+.b-fail    { background:#fee2e2; color:#dc2626; }
+.b-pend    { background:#fef3c7; color:#d97706; }
+.b-sent    { background:#f1f5f9; color:#475569; }
+.b-ready   { background:#dcfce7; color:#15803d; }
+.b-proc    { background:#fef3c7; color:#d97706; }
+.b-stop    { background:#fee2e2; color:#dc2626; }
+.b-spam    { background:#fce7f3; color:#be185d; }
+.b-block   { background:#f1f5f9; color:#475569; }
+.b-flagged { background:#dcfce7; color:#15803d; }
+
+/* download icon btn */
+.dl-btn {
+  width: 34px; height: 34px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: var(--white); display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--muted); font-size: 16px; transition: all 0.12s;
+}
+.dl-btn:hover { border-color: var(--purple); color: var(--purple); }
+.dl-btn:disabled { opacity: 0.35; cursor: default; }
+
+.act-btn {
+  padding: 5px 12px; border: 1px solid #d1d5db; border-radius: 5px;
+  background: var(--white); font-size: 12px; color: var(--muted); cursor: pointer; transition: all 0.12s;
+}
+.act-btn:hover { border-color: var(--purple); color: var(--purple); }
+.act-btn.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+.act-btn.primary:hover { background: var(--purple-hover); }
+
+/* TABLE FOOTER */
+.tbl-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 18px; border-top: 1px solid var(--border);
+  background: #fafafa;
+}
+.tbl-foot-info { font-size: 12px; color: var(--muted); }
+.pagi { display: flex; gap: 4px; }
+.pg {
+  width: 30px; height: 30px; border: 1px solid #d1d5db; border-radius: 5px;
+  background: var(--white); font-size: 12px; color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all 0.12s;
+}
+.pg.on { background: var(--purple); color: #fff; border-color: var(--purple); }
+.pg:hover:not(.on) { border-color: var(--purple); color: var(--purple); }
+
+/* TAB PANELS */
+.panel { display: none; }
+.panel.on { display: block; }
+
+/* SUMMARY STAT CARDS */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  padding: 16px 24px;
+}
+@media(max-width:1100px){ .stat-grid { grid-template-columns: repeat(3,1fr); } }
+.stat-card {
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; background: var(--white);
+}
+.stat-val { font-size: 20px; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.stat-delta { font-size: 11px; font-weight: 600; margin-top: 4px; }
+.up { color: var(--green); } .dn { color: var(--red); }
+
+/* DRAWER */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.18); z-index: 200; display: none; }
+.overlay.on { display: block; }
+.drawer {
+  position: fixed; top: 0; right: -500px; width: 460px; height: 100vh;
+  background: var(--white); box-shadow: -6px 0 30px rgba(0,0,0,0.1);
+  z-index: 201; transition: right 0.24s ease; overflow-y: auto;
+}
+.drawer.on { right: 0; }
+.drw-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.drw-head h3 { font-size: 15px; font-weight: 700; }
+.drw-close { font-size: 20px; color: var(--muted); cursor: pointer; line-height: 1; }
+.drw-close:hover { color: var(--text); }
+.drw-sec { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.drw-sec-title { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
+.tl { display: flex; flex-direction: column; }
+.tl-item { display: flex; gap: 14px; padding-bottom: 0; }
+.tl-spine { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.tl-dot { width: 11px; height: 11px; border-radius: 50%; margin-top: 2px; flex-shrink: 0; }
+.tl-line { width: 2px; flex: 1; min-height: 20px; background: var(--border); margin: 3px 0; }
+.tl-body { padding-bottom: 16px; }
+.tl-label { font-size: 13px; font-weight: 600; }
+.tl-time { font-size: 11.5px; color: var(--muted); }
+.kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+.kv:last-child { border-bottom: none; }
+.kv-k { font-size: 12.5px; color: var(--muted); }
+.kv-v { font-size: 12.5px; font-weight: 600; }
+.cta-row { display: flex; align-items: center; justify-content: space-between; background: #f5f3ff; border-radius: 6px; padding: 9px 12px; margin-bottom: 6px; }
+.cta-name { font-size: 13px; font-weight: 600; color: var(--purple); }
+.cta-info { font-size: 12px; color: var(--muted); }
+
+/* SUMMARY SECTIONS */
+.summary-section {
+  border-top: 1px solid var(--border);
+}
+.summary-section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px 10px;
+  flex-wrap: wrap; gap: 8px;
+}
+.summary-section-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 700; color: var(--text);
+}
+.summary-section-title svg { color: var(--purple); flex-shrink: 0; }
+
+/* REPORTS SUB-MENU */
+#reports-submenu { background: #fafafa; border-top: 1px solid #f0f0f5; }
+.sub-group { border-bottom: 1px solid #f0f0f5; }
+.sub-group-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 20px 9px 28px;
+  font-size: 12.5px; font-weight: 600; color: #4b5563;
+  cursor: pointer; user-select: none;
+  transition: background 0.12s;
+}
+.sub-group-header:hover { background: #f3f4f6; color: var(--purple); }
+.sub-group-header svg { flex-shrink: 0; opacity: 0.7; }
+.sub-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 20px 7px 38px;
+  font-size: 12.5px; color: #6b7280; cursor: pointer;
+  transition: background 0.1s, color 0.1s; user-select: none;
+}
+.sub-item:hover { background: #f0eeff; color: var(--purple); }
+.sub-item.active-sub { color: var(--purple); font-weight: 600; background: #ede9f8; }
+.sub-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: currentColor; flex-shrink: 0; opacity: 0.5;
+}
+.sub-item.active-sub .sub-dot { opacity: 1; }
+.sub-new {
+  background: var(--purple); color: #fff;
+  font-size: 8.5px; font-weight: 700; border-radius: 8px;
+  padding: 1px 5px; margin-left: 2px;
+}
+
+/* API PANELS */
+.api-view { display: none; }
+.api-view.on { display: block; }
+.api-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  color: #15803d; font-size: 11px; font-weight: 600;
+  border-radius: 20px; padding: 3px 10px;
+}
+.api-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.api-section-title {
+  font-size: 15px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 8px; padding: 16px 24px 0;
+  flex-wrap: wrap;
+}
+.api-section-title span.api-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
+.code-block {
+  background: #1e2433; color: #a5b4fc; font-size: 12px;
+  font-family: 'Courier New', monospace; border-radius: 8px;
+  padding: 14px 16px; margin: 12px 24px; line-height: 1.7;
+  overflow-x: auto;
+}
+.code-block .cm { color: #6b7280; }
+.code-block .ck { color: #93c5fd; }
+.code-block .cv { color: #86efac; }
+.code-block .cs { color: #fde68a; }
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+  padding: 16px 24px;
+}
+@media(max-width:900px){ .kpi-row { grid-template-columns: repeat(2,1fr); } }
+.kpi-card {
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; background: var(--white);
+}
+.kpi-val { font-size: 20px; font-weight: 800; color: var(--text); }
+.kpi-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.kpi-sub { font-size: 11px; font-weight: 600; margin-top: 3px; }
+.api-filter-bar { display: flex; align-items: center; gap: 10px; padding: 12px 24px; flex-wrap: wrap; }
+
+/* ── REPORT TEMPLATE MODAL ── */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+  z-index: 300; display: none; align-items: center; justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: 12px;
+  width: 680px; max-width: 95vw; max-height: 90vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  overflow: hidden;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-header h2 { font-size: 16px; font-weight: 700; color: var(--text); }
+.modal-header p  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.modal-close { font-size: 20px; color: var(--muted); cursor: pointer; line-height: 1; }
+.modal-close:hover { color: var(--text); }
+.modal-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.modal-footer {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  padding: 14px 24px; border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.modal-footer .cancel-btn {
+  padding: 8px 18px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--white); font-size: 13px; color: var(--muted); cursor: pointer;
+  transition: all 0.12s;
+}
+.modal-footer .cancel-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+/* form fields */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.form-row.full { grid-template-columns: 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--text); }
+.form-group label span { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.form-input {
+  border: 1px solid #d1d5db; border-radius: 6px;
+  padding: 8px 11px; font-size: 13px; color: var(--text);
+  background: var(--white); outline: none; transition: border-color 0.12s;
+  font-family: inherit;
+}
+.form-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(107,33,168,0.08); }
+
+/* column picker */
+.col-picker-label {
+  font-size: 12px; font-weight: 600; color: var(--text);
+  margin-bottom: 8px; display: block;
+}
+.col-picker-hint { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+.col-groups { display: flex; flex-direction: column; gap: 14px; }
+.col-group-title {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.col-item {
+  display: flex; align-items: center; gap: 7px;
+  border: 1px solid #d1d5db; border-radius: 6px;
+  padding: 7px 10px; cursor: pointer;
+  transition: all 0.12s; background: var(--white); user-select: none;
+}
+.col-item:hover { border-color: var(--purple); background: #faf8ff; }
+.col-item.selected { border-color: var(--purple); background: var(--purple-light); }
+.col-item input[type="checkbox"] { accent-color: var(--purple); width: 13px; height: 13px; flex-shrink: 0; }
+.col-item span { font-size: 12px; color: var(--text); }
+.col-item.selected span { color: var(--purple); font-weight: 500; }
+.col-item.locked { opacity: 0.55; cursor: not-allowed; }
+.col-item.locked:hover { border-color: #d1d5db; background: var(--white); }
+
+/* section divider */
+.modal-section-divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+/* ── CREATE NEW REPORT PAGE ── */
+#create-report-page {
+  display: none;
+  position: absolute; inset: 0;
+  background: var(--bg);
+  z-index: 50;
+  overflow-y: auto;
+  padding: 20px 28px;
+}
+#create-report-page.open { display: block; }
+
+.crp-breadcrumb {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 24px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px;
+}
+.crp-breadcrumb .crp-back {
+  color: var(--purple); font-weight: 500; cursor: pointer; text-decoration: none;
+}
+.crp-breadcrumb .crp-back:hover { text-decoration: underline; }
+.crp-breadcrumb .crp-sep { color: #9ca3af; font-size: 16px; }
+.crp-breadcrumb .crp-current { font-weight: 700; color: var(--text); font-size: 15px; }
+
+.crp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 28px 24px;
+}
+.crp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  margin-bottom: 22px;
+}
+.crp-form-grid.full { grid-template-columns: 1fr; }
+.crp-field { display: flex; flex-direction: column; gap: 6px; }
+.crp-label {
+  font-size: 13px; font-weight: 500; color: var(--text);
+}
+.crp-label sup { color: var(--red); font-size: 11px; }
+.crp-input {
+  border: 1.5px solid #d1d5db; border-radius: 7px;
+  padding: 11px 14px; font-size: 14px; color: var(--text);
+  background: #eef2ff; outline: none;
+  font-family: inherit; transition: border-color 0.15s, background 0.15s;
+  font-weight: 500;
+}
+.crp-input:focus { border-color: var(--purple); background: #f5f3ff; box-shadow: 0 0 0 3px rgba(107,33,168,0.1); }
+.crp-input.error { border-color: var(--red); background: #fff5f5; }
+.crp-select-wrap { position: relative; }
+.crp-select-wrap .crp-input { appearance: none; cursor: pointer; padding-right: 36px; }
+.crp-select-wrap::after {
+  content: '';
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  border: 5px solid transparent; border-top-color: #6b7280;
+  border-bottom: none; pointer-events: none;
+}
+.crp-date-wrap { position: relative; }
+.crp-date-wrap .crp-cal-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: #6b7280; pointer-events: none;
+}
+.crp-date-wrap .crp-input { padding-left: 38px; padding-right: 36px; }
+.crp-date-wrap .crp-clear-icon {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #9ca3af;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #9ca3af; font-size: 12px; font-weight: 700;
+  transition: all 0.12s;
+}
+.crp-date-wrap .crp-clear-icon:hover { border-color: var(--red); color: var(--red); }
+
+/* Campaign list */
+.crp-campaign-section { margin-bottom: 28px; }
+.crp-campaign-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.crp-campaign-tag {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--purple-light); border: 1px solid #d8b8ff;
+  border-radius: 20px; padding: 5px 12px;
+  font-size: 13px; color: var(--purple); font-weight: 500;
+}
+.crp-campaign-tag .rm { cursor: pointer; font-size: 14px; color: #a78bfa; line-height: 1; }
+.crp-campaign-tag .rm:hover { color: var(--red); }
+.crp-add-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--purple); border-radius: 7px;
+  background: var(--white); padding: 7px 16px;
+  font-size: 13px; color: var(--purple); font-weight: 600;
+  cursor: pointer; transition: background 0.12s;
+}
+.crp-add-btn:hover { background: var(--purple-light); }
+.crp-add-btn svg { flex-shrink: 0; }
+
+/* Campaign mini-picker dropdown */
+.crp-campaign-picker {
+  display: none; position: absolute;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  padding: 8px 0; z-index: 200; min-width: 220px;
+  max-height: 200px; overflow-y: auto;
+}
+.crp-campaign-picker.open { display: block; }
+.crp-cpick-item {
+  padding: 8px 16px; font-size: 13px; color: var(--text);
+  cursor: pointer; transition: background 0.1s;
+  display: flex; align-items: center; gap: 8px;
+}
+.crp-cpick-item:hover { background: var(--purple-light); color: var(--purple); }
+
+/* Footer buttons */
+.crp-footer {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 12px; padding-top: 20px;
+  border-top: 1px solid var(--border); margin-top: 4px;
+}
+.crp-cancel-btn {
+  padding: 9px 24px; border: 1.5px solid #d1d5db; border-radius: 7px;
+  background: var(--white); font-size: 13.5px; color: var(--text);
+  cursor: pointer; font-weight: 500; transition: all 0.12s;
+}
+.crp-cancel-btn:hover { border-color: var(--purple); color: var(--purple); }
+.crp-save-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 24px; border: none; border-radius: 7px;
+  background: var(--purple); color: #fff;
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: background 0.12s;
+}
+.crp-save-btn:hover { background: var(--purple-hover); }
+.crp-save-btn svg { flex-shrink: 0; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-sparc">
+      <span class="logo-text-part">SPA</span>
+      <span class="logo-star-wrap">
+        <!-- Sharp 4-point star between A and R, exactly as in SPARC logo screenshot -->
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="#8b3fc8"/>
+        </svg>
+      </span>
+      <span class="logo-text-part">RC</span>
+    </div>
+    <div class="logo-sub">Smart Platform for Automated Real-time Communication</div>
+  </div>
+
+  <!-- RCS Channel Header -->
+  <div class="rcs-header">
+    <div class="rcs-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <span class="rcs-label">RCS (Google Messages)</span>
+  </div>
+
+  <!-- Nav Items -->
+  <div style="padding: 8px 0;">
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span class="nav-label">Dashboard</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span class="nav-label">Campaign</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span class="nav-label">Templates</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-label">Manage Assistants</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="nav-label">Consent</span>
+    </div>
+    <div class="nav-item active" id="nav-reports" onclick="toggleReportsMenu(event)">
+      <svg style="width:18px;height:18px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="nav-label" style="flex:1">Reports</span>
+      <svg id="reports-chevron" style="width:14px;height:14px;flex-shrink:0;transition:transform 0.2s;transform:rotate(180deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+
+    <!-- Reports Sub-menu -->
+    <div id="reports-submenu" style="display:block;">
+
+      <!-- UI Reports dropdown -->
+      <div class="sub-group">
+        <div class="sub-group-header" onclick="toggleSubGroup('ui-items','ui-chevron')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>UI Reports</span>
+          <svg id="ui-chevron" style="width:12px;height:12px;margin-left:auto;transition:transform 0.2s;transform:rotate(180deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div id="ui-items">
+          <div class="sub-item active-sub" onclick="switchView('ui','logs',this)">
+            <span class="sub-dot"></span> Detailed Report
+          </div>
+          <div class="sub-item" onclick="switchView('ui','templates',this)">
+            <span class="sub-dot"></span> Report Templates
+          </div>
+          <div class="sub-item" onclick="switchView('ui','summary',this)">
+            <span class="sub-dot"></span> Summary Reports
+          </div>
+          <div class="sub-item" onclick="switchView('ui','delivery',this)">
+            <span class="sub-dot"></span> Live Delivery <span class="sub-new">NEW</span>
+          </div>
+          <div class="sub-item" onclick="switchView('ui','inbound',this)">
+            <span class="sub-dot"></span> Inbound Messages <span class="sub-new">NEW</span>
+          </div>
+          <div class="sub-item" onclick="switchView('ui','engagement',this)">
+            <span class="sub-dot"></span> Engagement <span class="sub-new">NEW</span>
+          </div>
+          <div class="sub-item" onclick="switchView('ui','optout',this)">
+            <span class="sub-dot"></span> Opt-Outs <span class="sub-new">NEW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Reports dropdown -->
+      <div class="sub-group">
+        <div class="sub-group-header" onclick="toggleSubGroup('api-items','api-chevron')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <span>API Reports</span>
+          <svg id="api-chevron" style="width:12px;height:12px;margin-left:auto;transition:transform 0.2s;transform:rotate(0deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div id="api-items" style="display:none;">
+          <div class="sub-item" onclick="switchView('api','api-usage',this)">
+            <span class="sub-dot"></span> API Usage
+          </div>
+          <div class="sub-item" onclick="switchView('api','api-delivery',this)">
+            <span class="sub-dot"></span> Delivery Status API
+          </div>
+          <div class="sub-item" onclick="switchView('api','api-errors',this)">
+            <span class="sub-dot"></span> Error Logs
+          </div>
+          <div class="sub-item" onclick="switchView('api','api-webhook',this)">
+            <span class="sub-dot"></span> Webhook Events
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      <span class="nav-label">Analytics</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      <span class="nav-label">Integrations</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span class="nav-label">Capability Check</span>
+    </div>
+    <div class="nav-item" onclick="navClick(this)">
+      <svg class="nav-icon-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span class="nav-label">Media Library</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-right">
+      <div class="service-account-box">
+        <div class="sa-label">Service Account</div>
+        <div class="sa-value">Tstrcs444</div>
+      </div>
+      <div class="sparc-4star">
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
+          <path d="M10 0 L11.5 8.5 L20 10 L11.5 11.5 L10 20 L8.5 11.5 L0 10 L8.5 8.5 Z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="user-info">
+        <div class="user-name">Grace Jemima</div>
+        <div class="user-email">grace.jemima&#64;smartping.ai</div>
+      </div>
+      <span class="chevron">&#8964;</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content" style="position:relative;">
+
+    <!-- ═══ CREATE NEW REPORT PAGE ═══ -->
+    <div id="create-report-page">
+
+      <!-- Breadcrumb -->
+      <div class="crp-breadcrumb">
+        <span class="crp-back" onclick="closeCreateReport()">Detailed Report</span>
+        <span class="crp-sep">›</span>
+        <span class="crp-current">Create New Report</span>
+      </div>
+
+      <!-- Form Card -->
+      <div class="crp-card">
+
+        <!-- Row 1: Report Name + Date Range -->
+        <div class="crp-form-grid">
+          <div class="crp-field">
+            <label class="crp-label">Report Name<sup>*</sup></label>
+            <input class="crp-input" id="crp-name" type="text" placeholder="e.g. weekly_otp_report">
+          </div>
+          <div class="crp-field">
+            <label class="crp-label">Select Date Range<sup>*</sup></label>
+            <div class="crp-date-wrap">
+              <svg class="crp-cal-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input class="crp-input" id="crp-date" type="text" placeholder="March 17, 2026 – March 23, 2026" value="March 17, 2026 – March 23, 2026" readonly style="cursor:pointer" onclick="this.select()">
+              <span class="crp-clear-icon" onclick="document.getElementById('crp-date').value='';document.getElementById('crp-date').placeholder='Select date range'" title="Clear">&#x2715;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Report Type + Category -->
+        <div class="crp-form-grid">
+          <div class="crp-field">
+            <label class="crp-label">Report Type<sup>*</sup></label>
+            <div class="crp-select-wrap">
+              <select class="crp-input" id="crp-type">
+                <option value="">Select type</option>
+                <option value="Engagement">Engagement</option>
+                <option value="Campaign">Campaign</option>
+              </select>
+            </div>
+          </div>
+          <div class="crp-field">
+            <label class="crp-label">Category<sup>*</sup></label>
+            <div class="crp-select-wrap">
+              <select class="crp-input" id="crp-category">
+                <option value="">Select category</option>
+                <option value="Transactional">Transactional</option>
+                <option value="OTP">OTP</option>
+                <option value="Promotional">Promotional</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Campaign List -->
+        <div class="crp-campaign-section">
+          <label class="crp-label" style="margin-bottom:8px;display:block">Campaign List<sup>*</sup></label>
+          <div class="crp-campaign-list" id="crp-campaign-tags"></div>
+          <div style="position:relative;display:inline-block;">
+            <button class="crp-add-btn" onclick="toggleCampaignPicker(event)">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              Add
+            </button>
+            <div class="crp-campaign-picker" id="crp-campaign-picker">
+              <div class="crp-cpick-item" onclick="addCampaign('OTP_MAR_W3')">OTP_MAR_W3</div>
+              <div class="crp-cpick-item" onclick="addCampaign('OTP_MAR_W2')">OTP_MAR_W2</div>
+              <div class="crp-cpick-item" onclick="addCampaign('SALE_MAR26')">SALE_MAR26</div>
+              <div class="crp-cpick-item" onclick="addCampaign('GENERAL_Q1')">GENERAL_Q1</div>
+              <div class="crp-cpick-item" onclick="addCampaign('PROMO_APR')">PROMO_APR</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="crp-footer">
+          <button class="crp-cancel-btn" onclick="closeCreateReport()">Cancel</button>
+          <button class="crp-save-btn" onclick="saveNewReport()">
+            Save
+            <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </div><!-- /crp-card -->
+    </div><!-- /create-report-page -->
+
+    <!-- Page header -->
+    <div class="page-header-card">
+      <h1>Reports</h1>
+    </div>
+
+    <!-- Main card -->
+    <div class="main-card">
+
+      <!-- TABS -->
+      <div class="tabs">
+        <!-- Original 3 tabs with correct tooltips from screenshots -->
+        <div class="tab active" onclick="switchTab('logs',this)">
+          Detailed Report
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Detailed records of all activities and events related to the use of RCS, such as message delivery, errors, and system actions in the report download.</div>
+          </div>
+        </div>
+        <div class="tab" onclick="switchTab('templates',this)">
+          Report Templates
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Predefined formats or structures that allow you to generate consistent and organized reports on key metrics and activities, such as message delivery, user engagement, and account performance.</div>
+          </div>
+        </div>
+        <div class="tab" onclick="switchTab('summary',this)">
+          Summary Reports
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Concise overviews of key performance indicators and metrics, providing a snapshot of your RCS activity over a selected period.</div>
+          </div>
+        </div>
+        <!-- New SOW tabs -->
+        <div class="tab" onclick="switchTab('delivery',this)">
+          Live Delivery
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Real-time per-message delivery status table. View sent, delivered, read, failed and pending messages inline without needing to download a file.</div>
+          </div>
+          <span class="tab-new">NEW</span>
+        </div>
+        <div class="tab" onclick="switchTab('inbound',this)">
+          Inbound Messages
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Incoming reply messages from recipients including text replies, suggested-reply taps, location shares and file attachments. Essential for two-way RCS campaign monitoring and TRAI opt-out compliance.</div>
+          </div>
+          <span class="tab-new">NEW</span>
+        </div>
+        <div class="tab" onclick="switchTab('engagement',this)">
+          Engagement
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Per-button and CTA click analytics surfaced directly in the dashboard. View which buttons recipients clicked, total clicks per CTA, and last interaction timestamp per campaign and template.</div>
+          </div>
+          <span class="tab-new">NEW</span>
+        </div>
+        <div class="tab" onclick="switchTab('optout',this)">
+          Opt-Outs
+          <div class="info-wrap">
+            <span class="info-icon">i</span>
+            <div class="tooltip">Tracks STOP, SPAM report, and user block events. Auto-flags opted-out numbers for DND compliance and provides exportable records for DLT regulatory reporting.</div>
+          </div>
+          <span class="tab-new">NEW</span>
+        </div>
+      </div>
+
+      <!-- ═══ REPORT LOGS ═══ -->
+      <div id="panel-logs" class="panel on">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search by report name" oninput="liveFilter('logs-tbody',this.value)">
+          </div>
+          <div class="spacer"></div>
+          <button class="refresh-btn" onclick="spin(this)" title="Refresh">&#10227;</button>
+          <div class="date-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            March 13, 2026 – March 19, 2026
+            <span class="x">✕</span>
+          </div>
+          <button class="create-btn" onclick="openCreateReport()">
+            <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Create New Report
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Report Name</th>
+                <th>Created On</th>
+                <th>Date Range</th>
+                <th>Report Type</th>
+                <th>Report Category</th>
+                <th>Report Properties</th>
+                <th>Created By</th>
+                <th>Status</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody">
+              <tr>
+                <td><strong>general_report</strong></td>
+                <td>18/03/2026, 11:46:51 am</td>
+                <td>01/01/2026 – 28/02/2026</td>
+                <td>engagement</td>
+                <td>transactional</td>
+                <td><span class="chip">serviceAccount</span><span class="chip-more" title="message_id, status, template_name, campaign_name, delivered_at, read_at, error_code">+7</span></td>
+                <td>grace.jemima</td>
+                <td><span class="badge b-ready">Ready</span></td>
+                <td><button class="dl-btn" onclick="dlFile('general_report.csv')" title="Download CSV">&#8675;</button></td>
+              </tr>
+              <tr>
+                <td><strong>weekly_otp_report</strong></td>
+                <td>19/03/2026, 08:02:10 am</td>
+                <td>12/03/2026 – 19/03/2026</td>
+                <td>engagement</td>
+                <td>otp</td>
+                <td><span class="chip">serviceAccount</span><span class="chip-more" title="message_id, status, template_name, delivered_at, error_code">+5</span></td>
+                <td>grace.jemima</td>
+                <td><span class="badge b-proc">Processing</span></td>
+                <td><button class="dl-btn" disabled title="Not ready">&#8675;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info">Showing 2 of 2 reports</span>
+          <div class="pagi"><button class="pg on">1</button></div>
+        </div>
+      </div>
+
+      <!-- ═══ REPORT TEMPLATES ═══ -->
+      <div id="panel-templates" class="panel">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search by template name" oninput="liveFilter('tmpl-tbody',this.value)">
+          </div>
+          <div class="spacer"></div>
+          <button class="refresh-btn" onclick="spin(this)" title="Refresh">&#10227;</button>
+          <div class="date-btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            March 13, 2026 – March 19, 2026
+            <span class="x">✕</span>
+          </div>
+          <button class="create-btn" onclick="openTemplateModal()">
+            <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Create Report Template
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Report Template Name</th>
+                <th>Report Type</th>
+                <th>Category</th>
+                <th>Report Properties</th>
+              </tr>
+            </thead>
+            <tbody id="tmpl-tbody">
+              <tr>
+                <td><strong>xz</strong></td>
+                <td>engagement &nbsp;<span style="color:#9ca3af;font-size:12px;cursor:pointer" title="Open">&#8599;</span></td>
+                <td>otp</td>
+                <td><span class="chip">service_account_name</span><span class="chip" style="margin-left:4px">message_id</span><span class="chip-more" title="click_timestamp, delivered_at, read_at, status, error_code, template_name, campaign_name">+7</span></td>
+              </tr>
+              <tr>
+                <td><strong>hh</strong></td>
+                <td>engagement &nbsp;<span style="color:#9ca3af;font-size:12px;cursor:pointer" title="Open">&#8599;</span></td>
+                <td>transactional</td>
+                <td><span class="chip">service_account_name</span><span class="chip" style="margin-left:4px">message_id</span><span class="chip-more" title="click_timestamp, delivered_at, read_at, status, error_code, template_name, campaign_name">+7</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info">Showing 2 of 2 templates</span>
+          <div class="pagi"><button class="pg on">1</button></div>
+        </div>
+      </div>
+
+      <!-- ═══ SUMMARY REPORTS ═══ -->
+      <div id="panel-summary" class="panel">
+
+        <!-- KPI Cards -->
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-val">1,24,820</div><div class="stat-label">Total Submitted</div><div class="stat-delta up">↑ 8% vs last week</div></div>
+          <div class="stat-card"><div class="stat-val">1,18,410</div><div class="stat-label">Delivered</div><div class="stat-delta up">↑ 94.9% rate</div></div>
+          <div class="stat-card"><div class="stat-val">72,340</div><div class="stat-label">Read</div><div class="stat-delta up">↑ 61.2% read rate</div></div>
+          <div class="stat-card"><div class="stat-val">3,840</div><div class="stat-label">Failed</div><div class="stat-delta dn">3.1% fail rate</div></div>
+          <div class="stat-card"><div class="stat-val">2,570</div><div class="stat-label">Pending</div><div class="stat-delta" style="color:var(--muted)">In transit</div></div>
+          <div class="stat-card"><div class="stat-val">8,120</div><div class="stat-label">SMS Fallback</div><div class="stat-delta" style="color:var(--muted)">6.5% of total</div></div>
+        </div>
+
+        <!-- Global filter + date bar -->
+        <div class="filter-bar" style="padding-top:0; border-bottom:1px solid var(--border);">
+          <div class="quick-wrap">
+            <button class="qbtn" onclick="qd(this)">Today</button>
+            <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+            <button class="qbtn" onclick="qd(this)">Last 30d</button>
+            <button class="qbtn" onclick="qd(this)">Custom</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="export-btn" onclick="exportSummaryAll()">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export All CSV
+          </button>
+        </div>
+
+        <!-- ── SECTION 1: Category-wise ── -->
+        <div class="summary-section">
+          <div class="summary-section-header">
+            <div class="summary-section-title">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h8"/></svg>
+              Category-wise Summary
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="search-wrap" style="min-width:160px;">
+                <svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" placeholder="Filter category" oninput="liveFilter('cat-tbody',this.value)">
+              </div>
+              <button class="export-btn" onclick="exportSection('cat-table','category_summary')">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table id="cat-table">
+              <thead>
+                <tr><th>Category</th><th>Submitted</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Unread</th><th>Pending</th><th>Failed</th><th>Fallback</th><th>Delivery %</th></tr>
+              </thead>
+              <tbody id="cat-tbody">
+                <tr>
+                  <td><strong>otp</strong></td>
+                  <td>68,420</td><td>68,420</td><td>65,800</td><td>58,240</td><td>7,560</td><td>420</td><td>2,200</td><td>2,100</td>
+                  <td><strong style="color:var(--green)">96.2%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>transactional</strong></td>
+                  <td>56,400</td><td>56,400</td><td>52,610</td><td>14,100</td><td>38,510</td><td>2,150</td><td>1,640</td><td>6,020</td>
+                  <td><strong style="color:var(--green)">93.3%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot">
+            <span class="tbl-foot-info">2 categories</span>
+            <div class="pagi"><button class="pg on">1</button></div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: Template-wise ── -->
+        <div class="summary-section">
+          <div class="summary-section-header">
+            <div class="summary-section-title">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Template-wise Summary
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="search-wrap" style="min-width:160px;">
+                <svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" placeholder="Filter template" oninput="liveFilter('tmpl-sum-tbody',this.value)">
+              </div>
+              <button class="export-btn" onclick="exportSection('tmpl-sum-table','template_summary')">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table id="tmpl-sum-table">
+              <thead>
+                <tr><th>Template Name</th><th>Type</th><th>Category</th><th>Submitted</th><th>Delivered</th><th>Read</th><th>Failed</th><th>Fallback</th><th>Delivery %</th><th>Read Rate</th></tr>
+              </thead>
+              <tbody id="tmpl-sum-tbody">
+                <tr>
+                  <td><strong>otp_basic_v2</strong></td>
+                  <td><span class="chip" style="font-size:11px">text</span></td>
+                  <td>otp</td>
+                  <td>42,800</td><td>41,200</td><td>38,600</td><td>1,200</td><td>1,400</td>
+                  <td><strong style="color:var(--green)">96.3%</strong></td>
+                  <td><strong style="color:var(--blue)">90.1%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>promo_richcard_v1</strong></td>
+                  <td><span class="chip" style="font-size:11px">richCard</span></td>
+                  <td>transactional</td>
+                  <td>38,200</td><td>35,800</td><td>18,400</td><td>1,800</td><td>4,200</td>
+                  <td><strong style="color:var(--green)">93.7%</strong></td>
+                  <td><strong style="color:var(--blue)">48.2%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>general_report</strong></td>
+                  <td><span class="chip" style="font-size:11px">text</span></td>
+                  <td>transactional</td>
+                  <td>18,200</td><td>16,810</td><td>9,640</td><td>840</td><td>1,820</td>
+                  <td><strong style="color:var(--green)">92.4%</strong></td>
+                  <td><strong style="color:var(--blue)">53.0%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>otp_resend_v1</strong></td>
+                  <td><span class="chip" style="font-size:11px">text</span></td>
+                  <td>otp</td>
+                  <td>25,620</td><td>24,600</td><td>19,640</td><td>1,000</td><td>700</td>
+                  <td><strong style="color:var(--green)">96.0%</strong></td>
+                  <td><strong style="color:var(--blue)">76.6%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot">
+            <span class="tbl-foot-info">4 templates</span>
+            <div class="pagi"><button class="pg on">1</button></div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: Campaign-wise ── -->
+        <div class="summary-section">
+          <div class="summary-section-header">
+            <div class="summary-section-title">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Campaign-wise Summary
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="search-wrap" style="min-width:160px;">
+                <svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" placeholder="Filter campaign" oninput="liveFilter('camp-tbody',this.value)">
+              </div>
+              <button class="export-btn" onclick="exportSection('camp-table','campaign_summary')">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table id="camp-table">
+              <thead>
+                <tr><th>Campaign Name</th><th>Template Used</th><th>Category</th><th>Submitted</th><th>Delivered</th><th>Read</th><th>Failed</th><th>Fallback</th><th>Delivery %</th><th>CTR</th></tr>
+              </thead>
+              <tbody id="camp-tbody">
+                <tr>
+                  <td><strong>OTP_MAR_W3</strong></td>
+                  <td>otp_basic_v2</td><td>otp</td>
+                  <td>42,800</td><td>41,200</td><td>38,600</td><td>1,200</td><td>1,400</td>
+                  <td><strong style="color:var(--green)">96.3%</strong></td>
+                  <td><strong style="color:var(--blue)">—</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>SALE_MAR26</strong></td>
+                  <td>promo_richcard_v1</td><td>transactional</td>
+                  <td>38,200</td><td>35,800</td><td>18,400</td><td>1,800</td><td>4,200</td>
+                  <td><strong style="color:var(--green)">93.7%</strong></td>
+                  <td><strong style="color:var(--blue)">15.8%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>OTP_MAR_W2</strong></td>
+                  <td>otp_resend_v1</td><td>otp</td>
+                  <td>25,620</td><td>24,600</td><td>19,640</td><td>1,000</td><td>700</td>
+                  <td><strong style="color:var(--green)">96.0%</strong></td>
+                  <td><strong style="color:var(--blue)">—</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>GENERAL_Q1</strong></td>
+                  <td>general_report</td><td>transactional</td>
+                  <td>18,200</td><td>16,810</td><td>9,640</td><td>840</td><td>1,820</td>
+                  <td><strong style="color:var(--green)">92.4%</strong></td>
+                  <td><strong style="color:var(--blue)">8.2%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot">
+            <span class="tbl-foot-info">4 campaigns</span>
+            <div class="pagi"><button class="pg on">1</button></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══ LIVE DELIVERY ═══ -->
+      <div id="panel-delivery" class="panel">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Mobile number or campaign name">
+          </div>
+          <select class="sel">
+            <option>All Status</option>
+            <option>Delivered</option><option>Read</option>
+            <option>Failed</option><option>Pending</option><option>Sent</option>
+          </select>
+          <div class="quick-wrap">
+            <button class="qbtn" onclick="qd(this)">Today</button>
+            <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+            <button class="qbtn" onclick="qd(this)">Last 30d</button>
+            <button class="qbtn" onclick="qd(this)">Custom</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="refresh-btn" onclick="spin(this)">&#10227;</button>
+          <button class="export-btn" onclick="exportTab('delivery')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Mobile No.</th><th>Template Name</th><th>Campaign</th><th>Sent At</th><th>Delivered At</th><th>Read At</th><th>Status</th><th>Error</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>+91 98765 43210</td><td>otp_basic_v2</td><td>OTP_MAR_W3</td>
+                <td>19/03/2026, 09:01 am</td><td>19/03/2026, 09:01 am</td><td>19/03/2026, 09:02 am</td>
+                <td><span class="badge b-read">Read</span></td><td>—</td>
+                <td><button class="act-btn" onclick="openDrawer('+91 98765 43210','otp_basic_v2','OTP_MAR_W3','Read')">View</button></td>
+              </tr>
+              <tr>
+                <td>+91 87654 32109</td><td>promo_richcard_v1</td><td>SALE_MAR26</td>
+                <td>19/03/2026, 09:00 am</td><td>19/03/2026, 09:01 am</td><td>—</td>
+                <td><span class="badge b-dlvd">Delivered</span></td><td>—</td>
+                <td><button class="act-btn" onclick="openDrawer('+91 87654 32109','promo_richcard_v1','SALE_MAR26','Delivered')">View</button></td>
+              </tr>
+              <tr>
+                <td>+91 76543 21098</td><td>otp_basic_v2</td><td>OTP_MAR_W3</td>
+                <td>19/03/2026, 08:59 am</td><td>—</td><td>—</td>
+                <td><span class="badge b-fail">Failed</span></td>
+                <td style="color:var(--red);font-size:12px">RCS_NOT_ENABLED</td>
+                <td><button class="act-btn" onclick="openDrawer('+91 76543 21098','otp_basic_v2','OTP_MAR_W3','Failed')">View</button></td>
+              </tr>
+              <tr>
+                <td>+91 65432 10987</td><td>promo_richcard_v1</td><td>SALE_MAR26</td>
+                <td>19/03/2026, 08:58 am</td><td>19/03/2026, 08:59 am</td><td>—</td>
+                <td><span class="badge b-dlvd">Delivered</span></td><td>—</td>
+                <td><button class="act-btn" onclick="openDrawer('+91 65432 10987','promo_richcard_v1','SALE_MAR26','Delivered')">View</button></td>
+              </tr>
+              <tr>
+                <td>+91 54321 09876</td><td>otp_basic_v2</td><td>OTP_MAR_W3</td>
+                <td>19/03/2026, 08:57 am</td><td>—</td><td>—</td>
+                <td><span class="badge b-pend">Pending</span></td><td>—</td>
+                <td><button class="act-btn" onclick="openDrawer('+91 54321 09876','otp_basic_v2','OTP_MAR_W3','Pending')">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info">Showing 5 of 1,248 messages</span>
+          <div class="pagi">
+            <button class="pg">&#8249;</button>
+            <button class="pg on">1</button><button class="pg">2</button><button class="pg">3</button>
+            <button class="pg">…</button><button class="pg">25</button>
+            <button class="pg">&#8250;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ INBOUND MESSAGES ═══ -->
+      <div id="panel-inbound" class="panel">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search by mobile or message content">
+          </div>
+          <select class="sel">
+            <option>All Types</option>
+            <option>text</option><option>suggested-reply</option>
+            <option>userFile</option><option>location</option>
+          </select>
+          <div class="quick-wrap">
+            <button class="qbtn" onclick="qd(this)">Today</button>
+            <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+            <button class="qbtn" onclick="qd(this)">Custom</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="export-btn" onclick="exportTab('inbound')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Mobile No.</th><th>Message ID</th><th>Type</th><th>Message Preview</th><th>Received At</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>+91 98765 43210</td>
+                <td style="font-size:12px;color:var(--muted)">msg_abc123</td>
+                <td><span class="chip">suggested-reply</span></td>
+                <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)">Yes, I want to know more about the offer</td>
+                <td>19/03/2026, 09:05 am</td>
+                <td><button class="act-btn" onclick="alert('Full message: Yes, I want to know more about the offer')">View</button> <button class="act-btn" style="margin-left:4px" onclick="alert('Archived')">Archive</button></td>
+              </tr>
+              <tr>
+                <td>+91 87654 32109</td>
+                <td style="font-size:12px;color:var(--muted)">msg_def456</td>
+                <td><span class="chip">text</span></td>
+                <td style="color:var(--red);font-weight:600">STOP</td>
+                <td>19/03/2026, 08:50 am</td>
+                <td><button class="act-btn" onclick="alert('Opt-out: STOP')">View</button> <button class="act-btn" style="margin-left:4px;color:var(--red);border-color:var(--red)" onclick="alert('Flagged as opt-out')">Flag</button></td>
+              </tr>
+              <tr>
+                <td>+91 76543 21098</td>
+                <td style="font-size:12px;color:var(--muted)">msg_ghi789</td>
+                <td><span class="chip">location</span></td>
+                <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)">[Location shared: 28.6139° N, 77.2090° E]</td>
+                <td>18/03/2026, 04:30 pm</td>
+                <td><button class="act-btn" onclick="alert('Location: 28.6139 N, 77.2090 E')">View</button> <button class="act-btn" style="margin-left:4px" onclick="alert('Archived')">Archive</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info">Showing 3 of 38 inbound messages</span>
+          <div class="pagi"><button class="pg on">1</button><button class="pg">2</button></div>
+        </div>
+      </div>
+
+      <!-- ═══ ENGAGEMENT ═══ -->
+      <div id="panel-engagement" class="panel">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Campaign or button name">
+          </div>
+          <select class="sel">
+            <option>All Campaigns</option>
+            <option>OTP_MAR_W3</option><option>SALE_MAR26</option>
+          </select>
+          <div class="quick-wrap">
+            <button class="qbtn" onclick="qd(this)">Today</button>
+            <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+            <button class="qbtn" onclick="qd(this)">Custom</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="export-btn" onclick="exportTab('engagement')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Campaign Name</th><th>Mobile No.</th><th>Template Name</th><th>Button Name</th><th>Total Clicks</th><th>Last Clicked At</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SALE_MAR26</td><td>+91 98765 43210</td><td>promo_richcard_v1</td>
+                <td><span class="chip">Shop Now</span></td>
+                <td><strong>3</strong></td><td>19/03/2026, 09:03 am</td>
+              </tr>
+              <tr>
+                <td>SALE_MAR26</td><td>+91 65432 10987</td><td>promo_richcard_v1</td>
+                <td><span class="chip">View Offer</span></td>
+                <td><strong>1</strong></td><td>19/03/2026, 09:00 am</td>
+              </tr>
+              <tr>
+                <td>SALE_MAR26</td><td>+91 87654 32109</td><td>promo_richcard_v1</td>
+                <td><span class="chip">Shop Now</span></td>
+                <td><strong>2</strong></td><td>19/03/2026, 08:55 am</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info" style="color:var(--purple);font-weight:600">Shop Now: 5 clicks &nbsp;·&nbsp; View Offer: 1 click</span>
+          <div class="pagi"><button class="pg on">1</button></div>
+        </div>
+      </div>
+
+      <!-- ═══ OPT-OUTS ═══ -->
+      <div id="panel-optout" class="panel">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg width="15" height="15" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search mobile number">
+          </div>
+          <select class="sel">
+            <option>All Types</option>
+            <option>STOP</option><option>SPAM report</option><option>User block</option>
+          </select>
+          <div class="quick-wrap">
+            <button class="qbtn" onclick="qd(this)">Today</button>
+            <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+            <button class="qbtn" onclick="qd(this)">Last 30d</button>
+            <button class="qbtn" onclick="qd(this)">Custom</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="export-btn" onclick="exportTab('optout')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Mobile No.</th><th>Opt-Out Type</th><th>Timestamp</th><th>Campaign at Opt-Out</th><th>DND Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>+91 87654 32109</td>
+                <td><span class="badge b-stop">STOP</span></td>
+                <td>19/03/2026, 08:51 am</td>
+                <td>SALE_MAR26</td>
+                <td><span class="badge b-flagged">Flagged</span></td>
+              </tr>
+              <tr>
+                <td>+91 11223 34455</td>
+                <td><span class="badge b-spam">SPAM report</span></td>
+                <td>17/03/2026, 02:22 pm</td>
+                <td>OTP_MAR_W3</td>
+                <td><span class="badge b-flagged">Flagged</span></td>
+              </tr>
+              <tr>
+                <td>+91 22334 45566</td>
+                <td><span class="badge b-block">User block</span></td>
+                <td>15/03/2026, 11:10 am</td>
+                <td>SALE_MAR26</td>
+                <td><span class="badge b-flagged">Flagged</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          <span class="tbl-foot-info">3 opt-out events · All auto-flagged for DND compliance</span>
+          <div class="pagi"><button class="pg on">1</button></div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════════ -->
+      <!-- API REPORT PANELS                           -->
+      <!-- ═══════════════════════════════════════════ -->
+      <div id="api-panels" style="display:none;">
+
+        <!-- API view tabs row -->
+        <div class="tabs" id="api-tabs">
+          <div class="tab active" onclick="switchApiTab('api-usage',this)">API Usage</div>
+          <div class="tab" onclick="switchApiTab('api-delivery',this)">Delivery Status API</div>
+          <div class="tab" onclick="switchApiTab('api-errors',this)">Error Logs</div>
+          <div class="tab" onclick="switchApiTab('api-webhook',this)">Webhook Events</div>
+
+        </div>
+
+        <!-- ── API USAGE ── -->
+        <div id="panel-api-usage" class="api-view on">
+          <div class="api-section-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            API Usage Overview
+            <span class="api-badge">Live</span>
+          </div>
+          <div style="margin:10px 24px 0;padding:9px 14px;background:#f5f3ff;border-radius:6px;border-left:3px solid var(--purple);font-size:12px;color:#4b5563;">
+            <strong style="color:var(--purple)">Base URL:</strong>&nbsp; https://prodbackendrcs.sparc.smartping.io/ &nbsp;&mdash;&nbsp;
+            <strong style="color:var(--purple)">Auth:</strong>&nbsp; Header-based &mdash;
+            <code style="background:#ede9f8;padding:1px 5px;border-radius:3px;font-size:11.5px">serviceAccountName</code> &nbsp;&amp;&nbsp;
+            <code style="background:#ede9f8;padding:1px 5px;border-radius:3px;font-size:11.5px">apiPassword</code>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-val">2,84,120</div><div class="kpi-label">Total API Calls (7d)</div><div class="kpi-sub up" style="color:var(--green)">&#8593; 12% vs prev week</div></div>
+            <div class="kpi-card"><div class="kpi-val">99.94%</div><div class="kpi-label">API Success Rate</div><div class="kpi-sub up" style="color:var(--green)">&#8593; Healthy</div></div>
+            <div class="kpi-card"><div class="kpi-val">142ms</div><div class="kpi-label">Avg Response Time</div><div class="kpi-sub" style="color:var(--muted)">Across all endpoints</div></div>
+            <div class="kpi-card"><div class="kpi-val">168</div><div class="kpi-label">Failed Requests</div><div class="kpi-sub dn" style="color:var(--red)">0.06% error rate</div></div>
+          </div>
+          <div class="api-filter-bar">
+            <div class="search-wrap" style="min-width:200px;">
+              <svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" placeholder="Search endpoint" oninput="liveFilter('api-usage-tbody',this.value)">
+            </div>
+            <div class="quick-wrap">
+              <button class="qbtn on" onclick="qd(this)">Last 7d</button>
+              <button class="qbtn" onclick="qd(this)">Last 30d</button>
+              <button class="qbtn" onclick="qd(this)">Custom</button>
+            </div>
+            <div class="spacer"></div>
+            <button class="export-btn" onclick="exportSection('api-usage-table','api_usage')">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+          <div class="tbl-wrap">
+            <table id="api-usage-table">
+              <thead><tr><th>Endpoint</th><th>Method</th><th>Description</th><th>Total Calls</th><th>Success</th><th>Failed</th><th>Avg Response</th><th>Last Called</th></tr></thead>
+              <tbody id="api-usage-tbody">
+                <tr><td><code style="font-size:11px;color:var(--purple)">/backend/api/v2/rcs/sendmessage</code></td><td><span class="badge b-dlvd">POST</span></td><td style="font-size:12px;color:var(--muted)">Send Bulk Campaign</td><td>1,82,400</td><td>1,82,280</td><td>120</td><td>138ms</td><td>19/03/2026, 09:05 am</td></tr>
+                <tr><td><code style="font-size:11px;color:var(--purple)">/backend/api/v2/rcs/createassistant</code></td><td><span class="badge b-dlvd">POST</span></td><td style="font-size:12px;color:var(--muted)">Create RCS Assistant</td><td>18,640</td><td>18,630</td><td>10</td><td>210ms</td><td>19/03/2026, 08:58 am</td></tr>
+                <tr><td><code style="font-size:11px;color:var(--purple)">/backend/api/v2/rcs/fetchassistants</code></td><td><span class="badge b-sent">GET</span></td><td style="font-size:12px;color:var(--muted)">Fetch All Assistants</td><td>64,200</td><td>64,168</td><td>32</td><td>92ms</td><td>19/03/2026, 09:04 am</td></tr>
+                <tr><td><code style="font-size:11px;color:var(--purple)">/backend/api/v2/rcs/mediaupload</code></td><td><span class="badge b-dlvd">POST</span></td><td style="font-size:12px;color:var(--muted)">Upload Media File</td><td>12,880</td><td>12,874</td><td>6</td><td>78ms</td><td>19/03/2026, 08:50 am</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot"><span class="tbl-foot-info">4 endpoints</span><div class="pagi"><button class="pg on">1</button></div></div>
+        </div>
+
+        <!-- DELIVERY STATUS API -->
+        <div id="panel-api-delivery" class="api-view">
+          <div class="api-section-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Delivery Status API Report
+          </div>
+          <div style="margin:10px 24px 0;padding:9px 14px;background:#f5f3ff;border-radius:6px;border-left:3px solid var(--purple);font-size:12px;color:#4b5563;">
+            <strong style="color:var(--purple)">Endpoint:</strong>&nbsp;
+            <code style="background:#ede9f8;padding:1px 6px;border-radius:3px;font-size:11.5px">POST /backend/api/v2/rcs/sendmessage</code>
+            &nbsp;&mdash;&nbsp; Delivery tracked via <strong>submission_id</strong> and per-recipient <strong>seq_id</strong>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-val">1,82,400</div><div class="kpi-label">Messages Submitted</div><div class="kpi-sub up" style="color:var(--green)">&#8593; 94.9% delivered</div></div>
+            <div class="kpi-card"><div class="kpi-val">1,73,160</div><div class="kpi-label">Delivered</div><div class="kpi-sub up" style="color:var(--green)">94.9%</div></div>
+            <div class="kpi-card"><div class="kpi-val">1,04,600</div><div class="kpi-label">Read</div><div class="kpi-sub" style="color:var(--blue)">60.4% read rate</div></div>
+            <div class="kpi-card"><div class="kpi-val">120</div><div class="kpi-label">Failed</div><div class="kpi-sub dn" style="color:var(--red)">invalid templateId / recipient</div></div>
+          </div>
+          <div class="api-filter-bar">
+            <div class="search-wrap" style="min-width:200px;"><svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Submission ID, seq_id or mobile"></div>
+            <select class="sel"><option>All Status</option><option>Delivered</option><option>Read</option><option>Failed</option><option>Pending</option></select>
+            <div class="quick-wrap"><button class="qbtn on" onclick="qd(this)">Last 7d</button><button class="qbtn" onclick="qd(this)">Last 30d</button><button class="qbtn" onclick="qd(this)">Custom</button></div>
+            <div class="spacer"></div>
+            <button class="export-btn" onclick="exportSection('api-dlv-table','api_delivery')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export CSV</button>
+          </div>
+          <div class="tbl-wrap">
+            <table id="api-dlv-table">
+              <thead><tr><th>Submission ID</th><th>Seq ID</th><th>Mobile No.</th><th>Assistant ID</th><th>Sent At</th><th>Delivered At</th><th>Read At</th><th>Status</th><th>Error</th></tr></thead>
+              <tbody>
+                <tr><td style="font-size:11px;color:var(--muted)">e3f95e63&#8230;762480</td><td>seq-001</td><td>+91 98765 43210</td><td style="font-size:11px;color:var(--muted)">677baf92&#8230;740b</td><td>19/03/2026, 09:01 am</td><td>19/03/2026, 09:01 am</td><td>19/03/2026, 09:02 am</td><td><span class="badge b-read">Read</span></td><td>&#8212;</td></tr>
+                <tr><td style="font-size:11px;color:var(--muted)">e3f95e63&#8230;762480</td><td>seq-002</td><td>+91 87654 32109</td><td style="font-size:11px;color:var(--muted)">677baf92&#8230;740b</td><td>19/03/2026, 09:00 am</td><td>19/03/2026, 09:01 am</td><td>&#8212;</td><td><span class="badge b-dlvd">Delivered</span></td><td>&#8212;</td></tr>
+                <tr><td style="font-size:11px;color:var(--muted)">f1a84c20&#8230;123456</td><td>919390977728</td><td>+91 93909 77728</td><td style="font-size:11px;color:var(--muted)">677baf92&#8230;740b</td><td>19/03/2026, 08:59 am</td><td>&#8212;</td><td>&#8212;</td><td><span class="badge b-fail">Failed</span></td><td style="color:var(--red);font-size:11.5px">invalid templateId</td></tr>
+                <tr><td style="font-size:11px;color:var(--muted)">f1a84c20&#8230;123456</td><td>seq-dddddd</td><td>+91 65432 10987</td><td style="font-size:11px;color:var(--muted)">677baf92&#8230;740b</td><td>19/03/2026, 08:58 am</td><td>19/03/2026, 08:59 am</td><td>&#8212;</td><td><span class="badge b-dlvd">Delivered</span></td><td>&#8212;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot"><span class="tbl-foot-info">Showing 4 of 1,82,400 records</span><div class="pagi"><button class="pg">&#8249;</button><button class="pg on">1</button><button class="pg">2</button><button class="pg">&#8250;</button></div></div>
+        </div>
+
+        <!-- ERROR LOGS -->
+        <div id="panel-api-errors" class="api-view">
+          <div class="api-section-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            API Error Logs
+          </div>
+          <div style="margin:10px 24px 0;padding:9px 14px;background:#fff7f7;border-radius:6px;border-left:3px solid var(--red);font-size:12px;color:#4b5563;">
+            <strong style="color:var(--red)">Base URL:</strong>&nbsp; https://prodbackendrcs.sparc.smartping.io/ &nbsp;&mdash;&nbsp;
+            Auth: <code style="background:#fee2e2;padding:1px 5px;border-radius:3px;font-size:11.5px">serviceAccountName</code> &amp; <code style="background:#fee2e2;padding:1px 5px;border-radius:3px;font-size:11.5px">apiPassword</code>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-val">168</div><div class="kpi-label">Total Errors (7d)</div><div class="kpi-sub dn" style="color:var(--red)">&#8593; 12 vs prev week</div></div>
+            <div class="kpi-card"><div class="kpi-val">82</div><div class="kpi-label">4xx Client Errors</div><div class="kpi-sub" style="color:var(--amber)">48.8%</div></div>
+            <div class="kpi-card"><div class="kpi-val">14</div><div class="kpi-label">5xx Server Errors</div><div class="kpi-sub dn" style="color:var(--red)">8.3%</div></div>
+            <div class="kpi-card"><div class="kpi-val">72</div><div class="kpi-label">Auth Errors</div><div class="kpi-sub" style="color:var(--muted)">42.9%</div></div>
+          </div>
+          <div class="api-filter-bar">
+            <div class="search-wrap" style="min-width:200px;"><svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Error code or endpoint"></div>
+            <select class="sel"><option>All Errors</option><option>4xx Client</option><option>5xx Server</option><option>Auth Error</option></select>
+            <div class="quick-wrap"><button class="qbtn on" onclick="qd(this)">Last 7d</button><button class="qbtn" onclick="qd(this)">Last 30d</button><button class="qbtn" onclick="qd(this)">Custom</button></div>
+            <div class="spacer"></div>
+            <button class="export-btn" onclick="exportSection('api-err-table','api_errors')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export CSV</button>
+          </div>
+          <div class="tbl-wrap">
+            <table id="api-err-table">
+              <thead><tr><th>Timestamp</th><th>Endpoint</th><th>Method</th><th>HTTP Code</th><th>Error Code</th><th>Message</th></tr></thead>
+              <tbody>
+                <tr><td>19/03/2026, 09:03 am</td><td><code style="font-size:11px">/backend/api/v2/rcs/sendmessage</code></td><td><span class="badge b-dlvd">POST</span></td><td><span style="color:var(--red);font-weight:700">400</span></td><td style="font-size:11.5px;color:var(--red)">INVALID_RECIPIENT</td><td style="font-size:12px;color:var(--muted)">Recipient mobile number format invalid</td></tr>
+                <tr><td>19/03/2026, 08:55 am</td><td><code style="font-size:11px">/backend/api/v2/rcs/sendmessage</code></td><td><span class="badge b-dlvd">POST</span></td><td><span style="color:var(--red);font-weight:700">400</span></td><td style="font-size:11.5px;color:var(--red)">INVALID_TEMPLATE</td><td style="font-size:12px;color:var(--muted)">invalid templateId provided in message payload</td></tr>
+                <tr><td>19/03/2026, 08:40 am</td><td><code style="font-size:11px">/backend/api/v2/rcs/createassistant</code></td><td><span class="badge b-dlvd">POST</span></td><td><span style="color:var(--red);font-weight:700">401</span></td><td style="font-size:11.5px;color:var(--red)">UNAUTHORIZED</td><td style="font-size:12px;color:var(--muted)">Invalid or missing serviceAccountName / apiPassword</td></tr>
+                <tr><td>19/03/2026, 08:20 am</td><td><code style="font-size:11px">/backend/api/v2/rcs/mediaupload</code></td><td><span class="badge b-dlvd">POST</span></td><td><span style="color:var(--amber);font-weight:700">413</span></td><td style="font-size:11.5px;color:var(--amber)">FILE_TOO_LARGE</td><td style="font-size:12px;color:var(--muted)">Uploaded file exceeds maximum allowed size</td></tr>
+                <tr><td>19/03/2026, 07:22 am</td><td><code style="font-size:11px">/backend/api/v2/rcs/sendmessage</code></td><td><span class="badge b-dlvd">POST</span></td><td><span style="color:var(--red);font-weight:700">500</span></td><td style="font-size:11.5px;color:var(--red)">INTERNAL_ERROR</td><td style="font-size:12px;color:var(--muted)">Internal server error, please contact support</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot"><span class="tbl-foot-info">5 of 168 errors shown</span><div class="pagi"><button class="pg on">1</button><button class="pg">2</button></div></div>
+        </div>
+
+        <!-- DLR WEBHOOK EVENTS -->
+        <div id="panel-api-webhook" class="api-view">
+          <div class="api-section-title">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 18 8a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 0 0 6 9a3 3 0 0 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a3 3 0 1 0 3-3z"/></svg>
+            DLR Webhook Events
+          </div>
+          <div style="margin:10px 24px 0;padding:9px 14px;background:#f5f3ff;border-radius:6px;border-left:3px solid var(--purple);font-size:12px;color:#4b5563;">
+            <strong style="color:var(--purple)">DLR Config:</strong>&nbsp; Webhook URL configured via <code style="background:#ede9f8;padding:1px 5px;border-radius:3px;font-size:11.5px">dlr_url</code> array in <code style="background:#ede9f8;padding:1px 5px;border-radius:3px;font-size:11.5px">POST /backend/api/v2/rcs/sendmessage</code> &mdash; supports custom headers &amp; request_body per endpoint
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card"><div class="kpi-val">3,84,200</div><div class="kpi-label">DLR Events Fired (7d)</div><div class="kpi-sub up" style="color:var(--green)">99.7% delivered</div></div>
+            <div class="kpi-card"><div class="kpi-val">1,152</div><div class="kpi-label">Failed Deliveries</div><div class="kpi-sub dn" style="color:var(--red)">0.3% fail rate</div></div>
+            <div class="kpi-card"><div class="kpi-val">210ms</div><div class="kpi-label">Avg Delivery Time</div><div class="kpi-sub" style="color:var(--muted)">To client dlr_url</div></div>
+            <div class="kpi-card"><div class="kpi-val">3</div><div class="kpi-label">Active DLR Endpoints</div><div class="kpi-sub" style="color:var(--muted)">All responding</div></div>
+          </div>
+          <div class="api-filter-bar">
+            <div class="search-wrap" style="min-width:200px;"><svg width="13" height="13" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Submission ID, seq_id or DLR URL"></div>
+            <select class="sel"><option>All Events</option><option>DELIVERED</option><option>READ</option><option>FAILED</option><option>inbound.received</option><option>optout.received</option></select>
+            <div class="quick-wrap"><button class="qbtn on" onclick="qd(this)">Last 7d</button><button class="qbtn" onclick="qd(this)">Last 30d</button><button class="qbtn" onclick="qd(this)">Custom</button></div>
+            <div class="spacer"></div>
+            <button class="export-btn" onclick="exportSection('api-wh-table','dlr_webhook_events')"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export CSV</button>
+          </div>
+          <div class="tbl-wrap">
+            <table id="api-wh-table">
+              <thead><tr><th>Timestamp</th><th>Event (request_body)</th><th>Submission ID</th><th>Seq ID</th><th>DLR URL</th><th>HTTP Response</th><th>Delivery Time</th><th>Retries</th></tr></thead>
+              <tbody>
+                <tr><td>19/03/2026, 09:02 am</td><td><span class="chip" style="background:#dbeafe;color:#1d4ed8">READ</span></td><td style="font-size:11px;color:var(--muted)">e3f95e63&#8230;762480</td><td>seq-001</td><td style="font-size:11px">https://example.com/dlr</td><td><span style="color:var(--green);font-weight:700">200</span></td><td>188ms</td><td>0</td></tr>
+                <tr><td>19/03/2026, 09:01 am</td><td><span class="chip">DELIVERED</span></td><td style="font-size:11px;color:var(--muted)">e3f95e63&#8230;762480</td><td>seq-002</td><td style="font-size:11px">https://example.com/dlr</td><td><span style="color:var(--green);font-weight:700">200</span></td><td>142ms</td><td>0</td></tr>
+                <tr><td>19/03/2026, 08:59 am</td><td><span class="chip" style="background:#fee2e2;color:#dc2626">FAILED</span></td><td style="font-size:11px;color:var(--muted)">f1a84c20&#8230;123456</td><td>919390977728</td><td style="font-size:11px">https://example.com/dlr</td><td><span style="color:var(--red);font-weight:700">500</span></td><td>&#8212;</td><td>3</td></tr>
+                <tr><td>19/03/2026, 08:51 am</td><td><span class="chip" style="background:#fce7f3;color:#be185d">optout.received</span></td><td style="font-size:11px;color:var(--muted)">f1a84c20&#8230;123456</td><td>seq-dddddd</td><td style="font-size:11px">https://example.com/dlr</td><td><span style="color:var(--green);font-weight:700">200</span></td><td>210ms</td><td>0</td></tr>
+                <tr><td>19/03/2026, 08:50 am</td><td><span class="chip">inbound.received</span></td><td style="font-size:11px;color:var(--muted)">e3f95e63&#8230;762480</td><td>seq-001</td><td style="font-size:11px">https://example.com/dlr</td><td><span style="color:var(--green);font-weight:700">200</span></td><td>196ms</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-foot"><span class="tbl-foot-info">Showing 5 of 3,84,200 events</span><div class="pagi"><button class="pg">&#8249;</button><button class="pg on">1</button><button class="pg">2</button><button class="pg">&#8250;</button></div></div>
+        </div>
+
+
+      </div><!-- /api-panels -->
+
+    </div><!-- /main-card -->
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ═══ CREATE REPORT TEMPLATE MODAL ═══ -->
+<div class="modal-backdrop" id="templateModal" onclick="handleModalBackdropClick(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>Create Report Template</h2>
+        <p>Define a reusable report format by selecting the columns you want to see.</p>
+      </div>
+      <span class="modal-close" onclick="closeTemplateModal()">&#x2715;</span>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Basic Info -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Template Name <span>*</span></label>
+          <input class="form-input" id="tmpl-name" type="text" placeholder="e.g. weekly_otp_delivery">
+        </div>
+        <div class="form-group">
+          <label>Report Type <span>*</span></label>
+          <select class="form-input" id="tmpl-type">
+            <option value="">Select type</option>
+            <option value="engagement">engagement</option>
+            <option value="delivery">delivery</option>
+            <option value="compliance">compliance</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category <span>*</span></label>
+          <select class="form-input" id="tmpl-category">
+            <option value="">Select category</option>
+            <option value="otp">otp</option>
+            <option value="transactional">transactional</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Default Date Range</label>
+          <select class="form-input" id="tmpl-daterange">
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="today">Today</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Description <span>(optional)</span></label>
+          <textarea class="form-input" id="tmpl-desc" rows="2" placeholder="What is this report template used for?" style="resize:vertical"></textarea>
+        </div>
+      </div>
+
+      <hr class="modal-section-divider">
+
+      <!-- Column Picker -->
+      <span class="col-picker-label">Select Report Columns</span>
+      <p class="col-picker-hint">Choose the columns to include in reports generated from this template. Locked columns are always included.</p>
+
+      <div class="col-groups">
+
+        <!-- Identity -->
+        <div>
+          <div class="col-group-title">Identity</div>
+          <div class="col-grid">
+            <div class="col-item locked selected" onclick="return false">
+              <input type="checkbox" checked disabled>
+              <span>service_account_name</span>
+            </div>
+            <div class="col-item locked selected" onclick="return false">
+              <input type="checkbox" checked disabled>
+              <span>message_id</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>mobile_number</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>seq_id</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>submission_id</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>campaign_name</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timestamps -->
+        <div>
+          <div class="col-group-title">Timestamps</div>
+          <div class="col-grid">
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>sent_at</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>delivered_at</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>read_at</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>click_timestamp</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>created_at</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery & Status -->
+        <div>
+          <div class="col-group-title">Delivery & Status</div>
+          <div class="col-grid">
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>status</span>
+            </div>
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>error_code</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>fallback_sent</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>fallback_status</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>ttl</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template & Content -->
+        <div>
+          <div class="col-group-title">Template & Content</div>
+          <div class="col-grid">
+            <div class="col-item selected" onclick="toggleCol(this)">
+              <input type="checkbox" checked>
+              <span>template_name</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>template_type</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>assistant_id</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>button_name</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>button_clicks</span>
+            </div>
+            <div class="col-item" onclick="toggleCol(this)">
+              <input type="checkbox">
+              <span>variables</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /col-groups -->
+
+      <!-- Selected count -->
+      <div style="margin-top:14px;padding:9px 12px;background:var(--purple-light);border-radius:6px;display:flex;align-items:center;gap:8px;">
+        <svg width="14" height="14" fill="none" stroke="var(--purple)" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span id="selected-count-text" style="font-size:12.5px;font-weight:600;color:var(--purple)">9 columns selected</span>
+        <span style="font-size:12px;color:var(--muted);margin-left:4px">— reports generated from this template will include these columns</span>
+      </div>
+
+    </div><!-- /modal-body -->
+
+    <div class="modal-footer">
+      <button class="cancel-btn" onclick="closeTemplateModal()">Cancel</button>
+      <button class="create-btn" onclick="saveTemplate()" style="padding:8px 20px">
+        <svg width="13" height="13" fill="none" stroke="#fff" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Save Template
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SIDE DRAWER ═══ -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drw-head">
+    <h3>Message Details</h3>
+    <span class="drw-close" onclick="closeDrawer()">&#x2715;</span>
+  </div>
+  <div class="drw-sec">
+    <div class="drw-sec-title">Delivery Timeline</div>
+    <div class="tl" id="drw-timeline"></div>
+  </div>
+  <div class="drw-sec">
+    <div class="drw-sec-title">Message Info</div>
+    <div id="drw-info"></div>
+  </div>
+  <div class="drw-sec">
+    <div class="drw-sec-title">Button / CTA Clicks</div>
+    <div id="drw-cta"></div>
+  </div>
+  <div class="drw-sec">
+    <div class="drw-sec-title">Raw Error</div>
+    <div id="drw-error" style="background:#f9fafb;border-radius:6px;padding:10px;font-size:12px;color:var(--muted);font-family:monospace"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Export a specific table by ID
+function exportSection(tableId, filename) {
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const rows = [...table.querySelectorAll('tr')];
+  const csv = rows.map(r =>
+    [...r.querySelectorAll('th,td')]
+      .map(c => '"' + c.textContent.replace(/\s+/g,' ').trim().replace(/"/g,'""') + '"')
+      .join(',')
+  ).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'sparc_' + filename + '_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+// Export all three summary sections
+function exportSummaryAll() {
+  ['cat-table','tmpl-sum-table','camp-table'].forEach((id,i) => {
+    setTimeout(() => exportSection(id, ['category','template','campaign'][i] + '_summary'), i * 300);
+  });
+}
+
+// Toggle main Reports menu open/close
+function toggleReportsMenu(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('reports-submenu');
+  const chevron = document.getElementById('reports-chevron');
+  const open = menu.style.display !== 'none';
+  menu.style.display = open ? 'none' : 'block';
+  chevron.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+// Toggle a sub-group open/close
+function toggleSubGroup(itemsId, chevronId) {
+  const items = document.getElementById(itemsId);
+  const chev = document.getElementById(chevronId);
+  const open = items.style.display !== 'none';
+  items.style.display = open ? 'none' : 'block';
+  chev.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+// Switch between UI and API views + highlight sidebar item
+function switchView(type, panelId, el) {
+  // Highlight sidebar sub-item
+  document.querySelectorAll('.sub-item').forEach(s => s.classList.remove('active-sub'));
+  el.classList.add('active-sub');
+
+  const uiCard = document.querySelector('.main-card > div:not(#api-panels)') || null;
+  const tabsEl = document.querySelector('.tabs:not(#api-tabs)');
+  const apiPanels = document.getElementById('api-panels');
+
+  if (type === 'ui') {
+    // Show UI panels, hide API panels
+    apiPanels.style.display = 'none';
+    // Show the tabs bar and UI panels
+    tabsEl.style.display = '';
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.tab:not(#api-tabs .tab)').forEach(t => t.classList.remove('active'));
+    const targetPanel = document.getElementById('panel-' + panelId);
+    if (targetPanel) targetPanel.classList.add('on');
+    // Activate correct tab
+    document.querySelectorAll('.tabs:not(#api-tabs) .tab').forEach(t => {
+      if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + panelId + "'")) {
+        t.classList.add('active');
+      }
+    });
+  } else {
+    // Show API panels, hide UI panels
+    tabsEl.style.display = 'none';
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+    apiPanels.style.display = 'block';
+    // Switch to correct API sub-panel
+    switchApiTab(panelId, document.querySelector('#api-tabs .tab'));
+    // Highlight api-tabs correctly
+    document.querySelectorAll('#api-tabs .tab').forEach(t => {
+      t.classList.remove('active');
+      if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + panelId + "'")) {
+        t.classList.add('active');
+      }
+    });
+  }
+}
+
+// Switch API sub-tab
+function switchApiTab(id, el) {
+  document.querySelectorAll('#api-tabs .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.api-view').forEach(v => v.classList.remove('on'));
+  if (el) el.classList.add('active');
+  const target = document.getElementById('panel-' + id);
+  if (target) target.classList.add('on');
+  // Also sync sidebar
+  document.querySelectorAll('.sub-item').forEach(s => {
+    if (s.getAttribute('onclick') && s.getAttribute('onclick').includes("'" + id + "'")) {
+      document.querySelectorAll('.sub-item').forEach(x => x.classList.remove('active-sub'));
+      s.classList.add('active-sub');
+    }
+  });
+}
+
+// ── CREATE NEW REPORT PAGE ─────────────────────────────────────
+const crpCampaigns = new Set();
+
+function openCreateReport() {
+  document.getElementById('create-report-page').classList.add('open');
+  // scroll to top of content
+  document.querySelector('.content').scrollTo(0, 0);
+}
+function closeCreateReport() {
+  document.getElementById('create-report-page').classList.remove('open');
+  // reset errors
+  ['crp-name','crp-type','crp-category','crp-date'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('error');
+  });
+}
+function toggleCampaignPicker(e) {
+  e.stopPropagation();
+  const picker = document.getElementById('crp-campaign-picker');
+  picker.classList.toggle('open');
+}
+function addCampaign(name) {
+  if (crpCampaigns.has(name)) { document.getElementById('crp-campaign-picker').classList.remove('open'); return; }
+  crpCampaigns.add(name);
+  const container = document.getElementById('crp-campaign-tags');
+  const tag = document.createElement('div');
+  tag.className = 'crp-campaign-tag';
+  tag.id = 'crp-tag-' + name;
+  tag.innerHTML = `${name}<span class="rm" onclick="removeCampaign('${name}')">&#x2715;</span>`;
+  container.appendChild(tag);
+  document.getElementById('crp-campaign-picker').classList.remove('open');
+}
+function removeCampaign(name) {
+  crpCampaigns.delete(name);
+  const tag = document.getElementById('crp-tag-' + name);
+  if (tag) tag.remove();
+}
+function saveNewReport() {
+  let valid = true;
+  const name = document.getElementById('crp-name').value.trim();
+  const type = document.getElementById('crp-type').value;
+  const cat  = document.getElementById('crp-category').value;
+  const date = document.getElementById('crp-date').value.trim();
+
+  ['crp-name','crp-type','crp-category','crp-date'].forEach(id => document.getElementById(id).classList.remove('error'));
+
+  if (!name) { document.getElementById('crp-name').classList.add('error'); valid = false; }
+  if (!type) { document.getElementById('crp-type').classList.add('error'); valid = false; }
+  if (!cat)  { document.getElementById('crp-category').classList.add('error'); valid = false; }
+  if (!date) { document.getElementById('crp-date').classList.add('error'); valid = false; }
+  if (!valid) return;
+
+  // Add row to Detailed Report table
+  const tbody = document.getElementById('logs-tbody');
+  const tr = document.createElement('tr');
+  const camps = [...crpCampaigns].join(', ') || '—';
+  tr.innerHTML = `
+    <td><strong>${name}</strong></td>
+    <td>${new Date().toLocaleDateString('en-GB').replace(/\//g,'/') + ', ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' ' + (new Date().getHours()<12?'am':'pm')}</td>
+    <td>${date}</td>
+    <td>${type.toLowerCase()}</td>
+    <td>${cat.toLowerCase()}</td>
+    <td><span class="chip">serviceAccount</span></td>
+    <td>grace.jemima</td>
+    <td><span class="badge b-proc">Processing</span></td>
+    <td><button class="dl-btn" disabled title="Not ready yet">&#8675;</button></td>
+  `;
+  tbody.insertBefore(tr, tbody.firstChild);
+
+  // Update count line
+  const count = tbody.querySelectorAll('tr').length;
+  document.querySelector('#panel-logs .tbl-foot-info').textContent = `Showing ${count} of ${count} reports`;
+
+  // Reset and close
+  document.getElementById('crp-name').value = '';
+  document.getElementById('crp-type').value = '';
+  document.getElementById('crp-category').value = '';
+  document.getElementById('crp-date').value = '';
+  crpCampaigns.clear();
+  document.getElementById('crp-campaign-tags').innerHTML = '';
+  closeCreateReport();
+}
+
+// Close campaign picker on outside click
+document.addEventListener('click', function() {
+  const picker = document.getElementById('crp-campaign-picker');
+  if (picker) picker.classList.remove('open');
+});
+
+// ── REPORT TEMPLATE MODAL ──────────────────────────────────────
+function openTemplateModal() {
+  document.getElementById('templateModal').classList.add('open');
+  updateSelectedCount();
+}
+function closeTemplateModal() {
+  document.getElementById('templateModal').classList.remove('open');
+}
+function handleModalBackdropClick(e) {
+  if (e.target === document.getElementById('templateModal')) closeTemplateModal();
+}
+function toggleCol(el) {
+  if (el.classList.contains('locked')) return;
+  el.classList.toggle('selected');
+  const cb = el.querySelector('input[type="checkbox"]');
+  cb.checked = el.classList.contains('selected');
+  updateSelectedCount();
+}
+function updateSelectedCount() {
+  const total = document.querySelectorAll('#templateModal .col-item.selected').length;
+  document.getElementById('selected-count-text').textContent = total + ' column' + (total !== 1 ? 's' : '') + ' selected';
+}
+function saveTemplate() {
+  const name = document.getElementById('tmpl-name').value.trim();
+  const type = document.getElementById('tmpl-type').value;
+  const cat  = document.getElementById('tmpl-category').value;
+  if (!name) { document.getElementById('tmpl-name').focus(); document.getElementById('tmpl-name').style.borderColor = 'var(--red)'; return; }
+  if (!type) { document.getElementById('tmpl-type').style.borderColor = 'var(--red)'; return; }
+  if (!cat)  { document.getElementById('tmpl-category').style.borderColor = 'var(--red)'; return; }
+
+  // Collect selected columns
+  const cols = [...document.querySelectorAll('#templateModal .col-item.selected span')].map(s => s.textContent);
+  const visible = cols.slice(0, 2);
+  const extra   = cols.length - 2;
+
+  // Build chip HTML
+  const chipsHtml = visible.map(c => `<span class="chip">${c}</span>`).join('<span style="margin:0 3px"></span>') +
+    (extra > 0 ? `<span class="chip-more" title="${cols.slice(2).join(', ')}">+${extra}</span>` : '');
+
+  // Add row to table
+  const tbody = document.getElementById('tmpl-tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><strong>${name}</strong></td>
+    <td>${type} &nbsp;<span style="color:#9ca3af;font-size:12px;cursor:pointer" title="Open">&#8599;</span></td>
+    <td>${cat}</td>
+    <td>${chipsHtml}</td>
+  `;
+  tbody.appendChild(tr);
+
+  // Update count
+  const count = tbody.querySelectorAll('tr').length;
+  document.querySelector('#panel-templates .tbl-foot-info').textContent = `Showing ${count} of ${count} templates`;
+
+  closeTemplateModal();
+  // Reset form
+  document.getElementById('tmpl-name').value = '';
+  document.getElementById('tmpl-type').value = '';
+  document.getElementById('tmpl-category').value = '';
+  document.getElementById('tmpl-desc').value = '';
+  ['tmpl-name','tmpl-type','tmpl-category'].forEach(id => document.getElementById(id).style.borderColor = '');
+}
+
+// Tab switch
+function switchTab(id, el) {
+  document.querySelectorAll('.tabs:not(#api-tabs) .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('on');
+  // Sync sidebar
+  document.querySelectorAll('.sub-item').forEach(s => {
+    s.classList.remove('active-sub');
+    if (s.getAttribute('onclick') && s.getAttribute('onclick').includes("'ui','" + id + "'")) {
+      s.classList.add('active-sub');
+    }
+  });
+}
+
+// Nav click
+function navClick(el) {
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    n.style.margin = '';
+    n.style.padding = '';
+    n.style.width = '';
+    n.style.borderRadius = '';
+  });
+  el.classList.add('active');
+}
+
+// Quick date
+function qd(el) {
+  el.closest('.quick-wrap').querySelectorAll('.qbtn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// Spin refresh
+function spin(el) {
+  el.style.transition = 'transform 0.5s';
+  el.style.transform = 'rotate(360deg)';
+  setTimeout(() => { el.style.transition=''; el.style.transform=''; }, 520);
+}
+
+// Live filter
+function liveFilter(tbodyId, q) {
+  const rows = document.querySelectorAll('#' + tbodyId + ' tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+
+// Export CSV
+function exportTab(tabId) {
+  const panel = document.getElementById('panel-' + tabId);
+  const table = panel && panel.querySelector('table');
+  if (!table) return;
+  const rows = [...table.querySelectorAll('tr')];
+  const csv = rows.map(r =>
+    [...r.querySelectorAll('th,td')]
+      .map(c => '"' + c.textContent.replace(/\s+/g,' ').trim().replace(/"/g,'""') + '"')
+      .join(',')
+  ).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'sparc_' + tabId + '_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+// Download file
+function dlFile(name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['"Report Generated"\n"' + name + '"'], {type:'text/csv'}));
+  a.download = name;
+  a.click();
+}
+
+// Drawer
+function openDrawer(mobile, tmpl, campaign, status) {
+  const statusColors = { Read:'#1d4ed8', Delivered:'#15803d', Failed:'#dc2626', Pending:'#d97706', Sent:'#475569' };
+  const col = statusColors[status] || '#6b7280';
+
+  const tl = document.getElementById('drw-timeline');
+  const steps = status === 'Failed'
+    ? [['Submitted','19/03/2026, 08:59:00 am','#6b21a8'],['Sent to Carrier','19/03/2026, 08:59:02 am','#2563eb'],['Failed','19/03/2026, 08:59:05 am','#dc2626']]
+    : status === 'Pending'
+    ? [['Submitted','19/03/2026, 08:57:00 am','#6b21a8'],['Sent to Carrier','19/03/2026, 08:57:02 am','#2563eb'],['Pending','Awaiting device confirmation','#d97706']]
+    : status === 'Delivered'
+    ? [['Submitted','19/03/2026, 09:00:00 am','#6b21a8'],['Sent to Carrier','19/03/2026, 09:00:02 am','#2563eb'],['Delivered','19/03/2026, 09:01:00 am','#15803d']]
+    : [['Submitted','19/03/2026, 09:01:00 am','#6b21a8'],['Sent to Carrier','19/03/2026, 09:01:02 am','#2563eb'],['Delivered','19/03/2026, 09:01:05 am','#15803d'],['Read','19/03/2026, 09:02:14 am','#1d4ed8']];
+
+  tl.innerHTML = steps.map((s, i) => `
+    <div class="tl-item">
+      <div class="tl-spine">
+        <div class="tl-dot" style="background:${s[2]}"></div>
+        ${i < steps.length-1 ? '<div class="tl-line"></div>' : ''}
+      </div>
+      <div class="tl-body">
+        <div class="tl-label">${s[0]}</div>
+        <div class="tl-time">${s[1]}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('drw-info').innerHTML = `
+    <div class="kv"><span class="kv-k">Mobile No.</span><span class="kv-v">${mobile}</span></div>
+    <div class="kv"><span class="kv-k">Template</span><span class="kv-v">${tmpl}</span></div>
+    <div class="kv"><span class="kv-k">Campaign</span><span class="kv-v">${campaign}</span></div>
+    <div class="kv"><span class="kv-k">Message ID</span><span class="kv-v" style="font-size:11.5px">msg_${Math.random().toString(36).slice(2,10)}</span></div>
+    <div class="kv"><span class="kv-k">Status</span><span class="kv-v" style="color:${col}">${status}</span></div>
+    <div class="kv"><span class="kv-k">Channel</span><span class="kv-v">RCS</span></div>
+  `;
+
+  const hasCta = (status === 'Read' || status === 'Delivered') && tmpl.includes('richcard');
+  document.getElementById('drw-cta').innerHTML = hasCta
+    ? `<div class="cta-row"><span class="cta-name">Shop Now</span><span class="cta-info"><strong>2</strong> clicks &nbsp;·&nbsp; Last: 19/03/2026, 09:03 am</span></div>
+       <div class="cta-row"><span class="cta-name">View Offer</span><span class="cta-info"><strong>1</strong> click &nbsp;·&nbsp; Last: 19/03/2026, 09:00 am</span></div>`
+    : status === 'Read'
+    ? `<div class="cta-row"><span class="cta-name">Verify OTP</span><span class="cta-info"><strong>1</strong> click &nbsp;·&nbsp; Last: 19/03/2026, 09:02 am</span></div>`
+    : `<div style="font-size:12px;color:var(--muted);padding:4px 0">No CTA clicks recorded</div>`;
+
+  document.getElementById('drw-error').textContent = status === 'Failed' ? 'ERROR: RCS_NOT_ENABLED — Recipient device does not support RCS messaging.' : 'No errors';
+
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('drawer').classList.add('on');
+}
+function closeDrawer() {
+  document.getElementById('overlay').classList.remove('on');
+  document.getElementById('drawer').classList.remove('on');
+}
+
+// Position tooltips dynamically below the icon (never clips behind topbar)
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.info-wrap').forEach(wrap => {
+    const icon = wrap.querySelector('.info-icon');
+    const tip = wrap.querySelector('.tooltip');
+    if (!icon || !tip) return;
+    icon.addEventListener('mouseenter', () => {
+      const rect = icon.getBoundingClientRect();
+      tip.style.display = 'block';
+      const tipW = tip.offsetWidth || 240;
+      let left = rect.left + rect.width / 2 - tipW / 2;
+      if (left < 8) left = 8;
+      if (left + tipW > window.innerWidth - 8) left = window.innerWidth - tipW - 8;
+      tip.style.top = (rect.bottom + 10) + 'px';
+      tip.style.left = left + 'px';
+    });
+    icon.addEventListener('mouseleave', () => {
+      tip.style.display = 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
